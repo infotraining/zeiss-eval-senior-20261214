@@ -17,3 +17,13 @@ std::uintmax_t fast_fibonacci(std::uintmax_t n)
 {
     return fibonacci(n);
 }
+
+namespace MP
+{
+} // namespace MP
+
+namespace MO
+{ } // namespace MO
+
+namespace MK
+{ } // namespace MK

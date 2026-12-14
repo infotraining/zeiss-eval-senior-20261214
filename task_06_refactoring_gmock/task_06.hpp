@@ -84,3 +84,13 @@ namespace BeforeRefactoring
         Document document_;
     };
 } // namespace Simplified
+
+namespace MP
+{
+} // namespace MP
+
+namespace MO
+{ } // namespace MO
+
+namespace MK
+{ } // namespace MK

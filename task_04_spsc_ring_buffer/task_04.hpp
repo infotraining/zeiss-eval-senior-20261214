@@ -45,3 +45,13 @@ namespace exercise
     };
 
 } // namespace exercise
+
+namespace MP
+{
+} // namespace MP
+
+namespace MO
+{ } // namespace MO
+
+namespace MK
+{ } // namespace MK

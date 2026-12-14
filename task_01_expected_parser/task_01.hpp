@@ -8,7 +8,6 @@
 
 namespace exercise
 {
-
     enum class ParseError {
         empty,
         missing_separator,
@@ -34,3 +33,13 @@ namespace exercise
     }
 
 } // namespace exercise
+
+namespace MP
+{
+} // namespace MP
+
+namespace MO
+{ } // namespace MO
+
+namespace MK
+{ } // namespace MK
