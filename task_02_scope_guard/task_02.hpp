@@ -44,15 +44,16 @@ namespace exercise
         };
 
         template <class T>
-        ScopeGuard(T) -> ScopeGuard<std::remove_reference_t<T>>;
+        ScopeGuard(T) -> ScopeGuard<T>;
 
         // TODO: Implement the at_scope_exit function that returns a ScopeGuard for the given function.
         auto at_scope_exit(auto fn) noexcept // check if fn is noexcept moveable
         {
             return ScopeGuard(std::move(fn));
         }
-
     } // namespace MP
+
+    ScopeGuard sg{[]() { }};
 
     namespace MO
     {
@@ -61,8 +62,9 @@ namespace exercise
         {
         public:
             ScopeGuard() = delete;
+            
             ScopeGuard(auto invocable)
-                : _invocable(std::bind(invocable))
+                : _invocable(std::move(invocable))
             {
             }
 
@@ -109,7 +111,7 @@ namespace exercise
         {
         public:
             ScopeGuard(F f)
-                : f_(f) { };
+                : f_(std::move(f)) { };
 
             ScopeGuard(const ScopeGuard& other) = delete;
             ScopeGuard& operator=(ScopeGuard& other) = delete;
@@ -144,7 +146,7 @@ namespace exercise
         }
 
         template <typename F>
-        ScopeGuard(F f) -> ScopeGuard<std::decay_t<F>>;
+        ScopeGuard(F f) -> ScopeGuard<F>>;
     } // namespace MK
 
 } // namespace exercise
