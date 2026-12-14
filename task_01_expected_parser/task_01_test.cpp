@@ -15,6 +15,8 @@ TEST(ParsePortTest, AcceptsValidPorts)
     // EXPECT_EQ(parse_port("1").value(), 1);
     // EXPECT_EQ(parse_port("8080").value(), 8080);
     // EXPECT_EQ(parse_port("65535").value(), 65535);
+
+    std::expected<std::uint16_t, ParseError> result = parse_port("65535").and_then([](std::uint16_t port) { return process(port); })
 }
 
 TEST(ParsePortTest, ClassifiesInvalidInput)
