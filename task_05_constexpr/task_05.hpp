@@ -36,11 +36,13 @@ inline namespace MK
 
     inline constexpr std::array<std::uintmax_t, 10> make_table()
     {
-        std::array<std::uintmax_t, 10> result;
+        std::array<std::uintmax_t, 10> result{};
+        
         for (int i = 0; i < 10; i++)
         {
             result[i] = fibonacci(i);
         }
+        
         return result;
     }
 
