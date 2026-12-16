@@ -53,8 +53,6 @@ namespace exercise
         }
     } // namespace MP
 
-    ScopeGuard sg{[]() { }};
-
     namespace MO
     {
         // TODO: Implement the ScopeGuard class that executes a given function at scope exit unless dismissed.
@@ -114,7 +112,7 @@ namespace exercise
                 : f_(std::move(f)) { };
 
             ScopeGuard(const ScopeGuard& other) = delete;
-            ScopeGuard& operator=(ScopeGuard& other) = delete;
+            ScopeGuard& operator=(const ScopeGuard& other) = delete;
             ScopeGuard(const ScopeGuard&& other)
                 : f_(other.f_)
             {
@@ -135,7 +133,7 @@ namespace exercise
             }
 
         private:
-            F& f_;
+            F f_;
             bool dismissed_ = false;
         };
 
@@ -146,7 +144,7 @@ namespace exercise
         }
 
         template <typename F>
-        ScopeGuard(F f) -> ScopeGuard<F>>;
+        ScopeGuard(F f) -> ScopeGuard<F>;
     } // namespace MK
 
 } // namespace exercise

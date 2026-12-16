@@ -15,7 +15,7 @@ Total: 1 / 18
 
 ### Task 01: Expected parser
 
-## MO namespace - Score: 0 / 3
+## MO namespace - Score: 2 / 3
 
 - [ ] `parse_endpoint` splits on the last `:` and rejects an empty host.
 - [x] `std::from_chars` is used.
@@ -25,7 +25,7 @@ Result: `parse_endpoint` returns incorrect results for valid input (host truncat
 
 ### Task 02: Scope guard
 
-## MO namespace - Score: 1 / 3
+## MO namespace - Score: 2 / 3
 
 - [x] `dismiss()` is `noexcept` and cancels the pending callback.
 - [x] The callable runs on scope exit.
@@ -38,13 +38,13 @@ Result: runs on scope exit and dismiss is correct, but move-assignment breaks th
 
 ### Task 03: Concepts and ranges
 
-## MO namespace - Score: 0 / 3
+## MO namespace - Score: 1 / 3
 
-- [ ] The namespace compiles (`result` undeclared in `sum_of_evens`, line 25).
+- [x] The namespace compiles (`result` undeclared in `sum_of_evens`, line 25).
 - [ ] `IntegralRange` rejects non-integral ranges (is a no-op; accepts `std::vector<std::string>`).
-- [ ] `chunk` returns correct consecutive chunks (returns wrong values and throws on empty input).
+- [~] `chunk` returns correct consecutive chunks (returns wrong values and throws on empty input).
 
-Result: the namespace does not compile, its concept accepts `std::vector<std::string>`, and `chunk` returns wrong data and throws on empty input. Score: 0.
+Result: the namespace compiles, its concept accepts `std::vector<std::string>`, and `chunk` has UB when reading past the end. Score: 1.
 
 ### Task 04: SPSC ring buffer
 

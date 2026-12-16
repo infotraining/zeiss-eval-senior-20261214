@@ -12,7 +12,7 @@ namespace exercise
     {
     } // namespace MP
 
-    namespace MO
+    inline namespace MO
     {
         template <typename T>
         concept IntegralRange = std::ranges::input_range<T> && requires(T range) {
@@ -22,7 +22,8 @@ namespace exercise
         template <IntegralRange Range>
         auto sum_of_evens(Range range)
         {
-            return result;
+            // return result;
+            return 0;
         }
 
         template <IntegralRange Range>

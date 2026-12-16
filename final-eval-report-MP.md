@@ -15,7 +15,7 @@ Total: 3 / 18
 
 ### Task 01: Expected parser
 
-## MP namespace - Score: 1 / 3
+## MP namespace - Score: 2 / 3
 
 - [x] `parse_port` maps empty, non-digit, and out-of-range values correctly.
 - [x] No exceptions, no `std::optional`, no out-parameters.
@@ -23,7 +23,7 @@ Total: 3 / 18
 - [ ] `parse_endpoint` is built with transform/`and_then` composition.
 - [ ] Redundant checks are absent.
 
-Result: Core error classification is correct for all rubric inputs, but the monadic composition is missing and redundant checks remain. Score: 1.
+Result: Core error classification is correct for all inputs, but the monadic composition is missing and some redundant checks remain. Score: 2.
 
 ### Task 02: Scope guard
 

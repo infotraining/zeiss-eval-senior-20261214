@@ -2,10 +2,10 @@
 
 #include <cstdint>
 #include <expected>
+#include <regex>
 #include <stdexcept>
 #include <string>
 #include <string_view>
-#include <regex>
 
 namespace exercise
 {
@@ -121,7 +121,7 @@ namespace exercise
             if (pos == text.size() - 1)
                 return std::unexpected(ParseError::not_a_number);
 
-            const auto host_str = text.substr(0, pos - 1);
+            const auto host_str = text.substr(0, pos);
             const auto port_str = text.substr(pos + 1);
 
             const auto port = parse_port(port_str);
