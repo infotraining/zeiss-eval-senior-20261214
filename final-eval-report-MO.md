@@ -4,14 +4,14 @@ Date: 2026-12-14
 Participant: MO
 Total: 1 / 18
 
-| Task | Topic | Score | Note |
-|------|-------|-------|------|
-| 01 | Expected parser | 0 / 3 | `parse_endpoint` drops the last host character (`localhost:8080` gives `localhos`); accepts empty host. |
-| 02 | Scope guard | 1 / 3 | Runs on scope exit and dismiss works; move-assignment leaves source armed (abort on moved-from); `std::function` allocates. |
-| 03 | Concepts and ranges | 0 / 3 | Does not compile (`result` undeclared); concept accepts `std::vector<std::string>`; `chunk` wrong and throws on empty input. |
-| 04 | SPSC ring buffer | 0 / 3 | Namespace empty. |
-| 05 | Constexpr | 0 / 3 | Namespace empty; `MO::fibonacci` does not compile. |
-| 06 | Refactoring with gmock | 0 / 3 | Namespace empty. |
+| Task | Topic                  | Score | Note                                                                                                                         |
+|------|------------------------|-------|------------------------------------------------------------------------------------------------------------------------------|
+| 01   | Expected parser        | 2 / 3 | `parse_endpoint` drops the last host character (`localhost:8080` gives `localhos`); accepts empty host.                      |
+| 02   | Scope guard            | 2 / 3 | Runs on scope exit and dismiss works; move-assignment leaves source armed (abort on moved-from); `std::function` allocates.  |
+| 03   | Concepts and ranges    | 1 / 3 | Does not compile (`result` undeclared); concept accepts `std::vector<std::string>`; `chunk` wrong and throws on empty input. |
+| 04   | SPSC ring buffer       | 0 / 3 | Namespace empty.                                                                                                             |
+| 05   | Constexpr              | 0 / 3 | Namespace empty;                                                                                                             |
+| 06   | Refactoring with gmock | 0 / 3 | Namespace empty.                                                                                                             |
 
 ### Task 01: Expected parser
 
@@ -29,7 +29,7 @@ Result: `parse_endpoint` returns incorrect results for valid input (host truncat
 
 - [x] `dismiss()` is `noexcept` and cancels the pending callback.
 - [x] The callable runs on scope exit.
-- [ ] `make_scope_guard` and the CTAD deduction guide work.
+- [~] `make_scope_guard` and the CTAD deduction guide work.
 - [ ] The destructor is exception-neutral.
 - [ ] A moved-from guard does not run the callback, and the new guard does.
 - [ ] The callable is stored without extra allocations (`std::function` allocates for a 64-byte capture).
