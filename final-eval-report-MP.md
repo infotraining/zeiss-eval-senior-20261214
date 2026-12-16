@@ -1,71 +1,77 @@
-# Final evaluation report: MP (senior)
+# Final Evaluation Report: MP
 
-Date: 2026-12-14
-Participant: MP
-Total: 3 / 18
+- **Date:** 2026-12-16
+- **Participant:** MP
 
-| Task | Topic | Score | Note |
-|------|-------|-------|------|
-| 01 | Expected parser | 1 / 3 | Error classification correct; monadic composition missing; redundant checks; `size() > 5` rejects valid `000080`. |
-| 02 | Scope guard | 2 / 3 | Callback, dismiss, move, unwinding and allocation behaviour correct; `dismiss()` not `noexcept`; no tests. |
-| 03 | Concepts and ranges | 0 / 3 | Namespace empty. |
-| 04 | SPSC ring buffer | 0 / 3 | Namespace empty. |
-| 05 | Constexpr | 0 / 3 | Namespace empty; `MP::fibonacci` does not compile. |
-| 06 | Refactoring with gmock | 0 / 3 | Namespace empty. |
+## Scores
 
-### Task 01: Expected parser
+| Task | Topic                 | Score      | Note                                                                             |
+|------|-----------------------|------------|----------------------------------------------------------------------------------|
+| 01   | Expected parser       | 2 / 3      | Core parsing works, but monadic composition and redundant checks are incomplete. |
+| 02   | Scope guard           | 2 / 3      | Scope exit and move behavior work; `dismiss()` and destructor safety need fixes. |
+| 03   | Concepts and ranges   | 0 / 3      | Empty namespace.                                                                 |
+| 04   | SPSC ring buffer      | 0 / 3      | Empty namespace.                                                                 |
+| 05   | Constexpr Fibonacci   | 0 / 3      | Empty namespace.                                                                 |
+| 06   | Refactoring and GMock | 0 / 3      | Empty namespace.                                                                 |
+|      | **Total**             | **4 / 18** |                                                                                  |
 
-## MP namespace - Score: 2 / 3
+## Task 01: Expected parser
 
-- [x] `parse_port` maps empty, non-digit, and out-of-range values correctly.
-- [x] No exceptions, no `std::optional`, no out-parameters.
-- [x] Overflow maps to `out_of_range` without UB.
-- [ ] `parse_endpoint` is built with transform/`and_then` composition.
+### MP namespace - Score: 2 / 3
+
+- [x] `parse_port` maps empty input, non-digit characters, and out-of-range values to the matching ParseError values.
+- [x] `parse_endpoint` splits on the last : and rejects an empty host.
+- [x] No exceptions are thrown or used for control flow; no std::optional or out-parameters.
+- [x] std::from_chars is used for number parsing.
+- [ ] `parse_endpoint` reuses `parse_port` through transform or and_then.
+- [x] Values that overflow the integer type map to result_out_of_range without undefined behavior.
 - [ ] Redundant checks are absent.
 
-Result: Core error classification is correct for all inputs, but the monadic composition is missing and some redundant checks remain. Score: 2.
+Result: Parsing works in many cases, but monadic composition is missing and redundant checks remain. Score: 2.
 
-### Task 02: Scope guard
+## Task 02: Scope guard
 
-## MP namespace - Score: 2 / 3
+### MP namespace - Score: 2 / 3
 
-- [x] The callable runs exactly once on scope exit.
-- [x] Copying does not compile.
-- [x] The callable is stored without extra allocations.
+- [x] The callable runs once on scope exit.
 - [ ] `dismiss()` is `noexcept`.
+- [x] Moving transfers ownership.
+- [x] Copying is rejected.
+- [ ] `make_scope_guard` and CTAD are both provided.
+- [x] The callable is stored without extra allocation.
 - [ ] The destructor is exception-neutral.
-- [ ] Tests cover the behaviour; the test file has only `FAIL()` stubs.
+- [ ] Reverse destruction order is tested.
 
-Result: callback, dismiss, move, reverse order, unwinding and allocation behaviour are correct; `dismiss()` is not `noexcept` and the destructor is not exception-neutral, and no tests are provided. Score: 2.
+Result: Core scope-exit behavior works, but API and destructor requirements are incomplete. Score: 2.
 
-### Task 03: Concepts and ranges
+## Task 03: Concepts and ranges
 
-## MP namespace - Score: 0 / 3
+### MP namespace - Score: 0 / 3
 
-- [ ] No implementation provided (`namespace MP { }` is empty).
+- [ ] No implementation is provided.
 
-Result: no implementation provided. Score: 0.
+Result: The namespace is empty. Score: 0.
 
-### Task 04: SPSC ring buffer
+## Task 04: SPSC ring buffer
 
-## MP namespace - Score: 0 / 3
+### MP namespace - Score: 0 / 3
 
-- [ ] No implementation provided (empty `namespace MP`).
+- [ ] No implementation is provided.
 
-Result: no implementation provided (empty `namespace MP`). Score: 0.
+Result: The namespace is empty. Score: 0.
 
-### Task 05: Constexpr
+## Task 05: Constexpr Fibonacci
 
-## MP namespace - Score: 0 / 3
+### MP namespace - Score: 0 / 3
 
-- [ ] No implementation provided (empty `namespace MP`); `MP::fibonacci`, `MP::fibonacci_lookup_table` and `MP::fast_fibonacci` fail to compile.
+- [ ] No implementation is provided.
 
-Result: no implementation provided. Score: 0.
+Result: The namespace is empty. Score: 0.
 
-### Task 06: Refactoring with gmock
+## Task 06: Refactoring and GMock
 
-## MP namespace - Score: 0 / 3
+### MP namespace - Score: 0 / 3
 
-- [ ] No implementation provided (empty `namespace MP`); the test file does not reference `MP`.
+- [ ] No implementation is provided.
 
-Result: no implementation provided; the namespace is empty. Score: 0.
+Result: The namespace is empty. Score: 0.

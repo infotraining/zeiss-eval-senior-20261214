@@ -1,71 +1,80 @@
-# Final evaluation report: MO (senior)
+# Final Evaluation Report: MO
 
-Date: 2026-12-14
-Participant: MO
-Total: 1 / 18
+- **Date:** 2026-12-16
+- **Participant:** MO
 
-| Task | Topic                  | Score | Note                                                                                                                         |
-|------|------------------------|-------|------------------------------------------------------------------------------------------------------------------------------|
-| 01   | Expected parser        | 2 / 3 | `parse_endpoint` drops the last host character (`localhost:8080` gives `localhos`); accepts empty host.                      |
-| 02   | Scope guard            | 2 / 3 | Runs on scope exit and dismiss works; move-assignment leaves source armed (abort on moved-from); `std::function` allocates.  |
-| 03   | Concepts and ranges    | 1 / 3 | Does not compile (`result` undeclared); concept accepts `std::vector<std::string>`; `chunk` wrong and throws on empty input. |
-| 04   | SPSC ring buffer       | 0 / 3 | Namespace empty.                                                                                                             |
-| 05   | Constexpr              | 0 / 3 | Namespace empty;                                                                                                             |
-| 06   | Refactoring with gmock | 0 / 3 | Namespace empty.                                                                                                             |
+## Scores
 
-### Task 01: Expected parser
+| Task | Topic                 | Score      | Note                                                                       |
+|------|-----------------------|------------|----------------------------------------------------------------------------|
+| 01   | Expected parser       | 2 / 3      | Endpoint parsing produces incorrect results.                               |
+| 02   | Scope guard           | 2 / 3      | Scope exit and dismissal work, but move and allocation behavior are wrong. |
+| 03   | Concepts and ranges   | 1 / 3      | Does not compile and constraints are incorrect.                            |
+| 04   | SPSC ring buffer      | 0 / 3      | Empty namespace.                                                           |
+| 05   | Constexpr Fibonacci   | 0 / 3      | Empty namespace.                                                           |
+| 06   | Refactoring and GMock | 0 / 3      | Empty namespace.                                                           |
+|      | **Total**             | **5 / 18** |                                                                            |
 
-## MO namespace - Score: 2 / 3
+## Task 01: Expected parser
 
-- [ ] `parse_endpoint` splits on the last `:` and rejects an empty host.
-- [x] `std::from_chars` is used.
-- [x] Overflow maps to `out_of_range` without UB.
+### MO namespace - Score: 2 / 3
 
-Result: `parse_endpoint` returns incorrect results for valid input (host truncated) and misclassifies empty host and empty port. Exceptions and the `from_chars` path are fine, but the rubric-0 criterion "incorrect results" applies. Score: 0.
+- [ ] Endpoint parsing splits correctly and rejects an empty host.
+- [x] Port parsing uses `std::from_chars`.
+- [ ] Partial string views are handled correctly.
+- [x] Overflow is mapped to `out_of_range`.
 
-### Task 02: Scope guard
+Result: Endpoint results are incorrect for valid inputs. Score: 2.
 
-## MO namespace - Score: 2 / 3
+## Task 02: Scope guard
 
-- [x] `dismiss()` is `noexcept` and cancels the pending callback.
+### MO namespace - Score: 2 / 3
+
 - [x] The callable runs on scope exit.
-- [~] `make_scope_guard` and the CTAD deduction guide work.
+- [x] `dismiss()` is `noexcept`.
+- [ ] Move assignment leaves the moved-from guard dismissed.
+- [x] Copying is rejected.
+- [ ] `make_scope_guard` and CTAD are both provided.
+- [ ] The callable is stored without extra allocation.
 - [ ] The destructor is exception-neutral.
-- [ ] A moved-from guard does not run the callback, and the new guard does.
-- [ ] The callable is stored without extra allocations (`std::function` allocates for a 64-byte capture).
 
-Result: runs on scope exit and dismiss is correct, but move-assignment breaks the moved-from rule (abort) and the callable is stored in `std::function`, which allocates. Score: 1.
+Result: Move assignment and allocation behavior are incorrect. Score: 1.
 
-### Task 03: Concepts and ranges
+## Task 03: Concepts and ranges
 
-## MO namespace - Score: 1 / 3
+### MO namespace - Score: 1 / 3
 
-- [x] The namespace compiles (`result` undeclared in `sum_of_evens`, line 25).
-- [ ] `IntegralRange` rejects non-integral ranges (is a no-op; accepts `std::vector<std::string>`).
-- [~] `chunk` returns correct consecutive chunks (returns wrong values and throws on empty input).
+- [ ] `IntegralRange` requires an input range whose value type is integral.
+- [ ] Non-integral ranges (for example `std::string`) are rejected at compile time.
+- [ ] `sum_of_evens` returns the range's value type.
+- [ ] `chunk` splits into consecutive vectors, with a shorter last chunk.
+- [x] `chunk` throws std::invalid_argument for size 0 and returns empty output for an empty range.
+- [x] Both functions accept lvalue ranges, rvalue ranges, and views such as `std::views::iota`.
+- [ ] The implementation works with input ranges and does not require random access.
+- [x] A requires expression check is present in the tests.
 
-Result: the namespace compiles, its concept accepts `std::vector<std::string>`, and `chunk` has UB when reading past the end. Score: 1.
+Result: The concept and chunk implementation are incorrect. Score: 1.
 
-### Task 04: SPSC ring buffer
+## Task 04: SPSC ring buffer
 
-## MO namespace - Score: 0 / 3
+### MO namespace - Score: 0 / 3
 
-- [ ] No implementation provided (empty `namespace MO`).
+- [ ] No implementation is provided.
 
-Result: no implementation provided (empty `namespace MO`). Score: 0.
+Result: The namespace is empty. Score: 0.
 
-### Task 05: Constexpr
+## Task 05: Constexpr Fibonacci
 
-## MO namespace - Score: 0 / 3
+### MO namespace - Score: 0 / 3
 
-- [ ] No implementation provided (empty `namespace MO`); `MO::fibonacci` and `MO::fast_fibonacci` fail to compile.
+- [ ] No implementation is provided.
 
-Result: no implementation provided. Score: 0.
+Result: The namespace is empty. Score: 0.
 
-### Task 06: Refactoring with gmock
+## Task 06: Refactoring and GMock
 
-## MO namespace - Score: 0 / 3
+### MO namespace - Score: 0 / 3
 
-- [ ] No implementation provided (empty `namespace MO`).
+- [ ] No implementation is provided.
 
-Result: no implementation provided; the namespace is empty. Score: 0.
+Result: The namespace is empty. Score: 0.

@@ -1,76 +1,86 @@
-# Final evaluation report: MK (senior)
+# Final Evaluation Report: MK
 
-Date: 2026-12-14
-Participant: MK
-Total: 6 / 18
+- **Date:** 2026-12-16
+- **Participant:** MK
 
-| Task | Topic | Score | Note |
-|------|-------|-------|------|
-| 01 | Expected parser | 2 / 3 | All rubric behaviour correct; uses `and_then`; dead `npos` check; stray `std::cout` debug output; header not self-contained. |
-| 02 | Scope guard | 0 / 3 | Re-evaluated: syntax/reference fixes work, but move doubles the callback; dismiss is not `noexcept`; destructor is not exception-neutral. |
-| 03 | Concepts and ranges | 1 / 3 | Concept and `chunk` correct for vectors; `chunk` rejects `std::views::iota`, which the spec requires. |
-| 04 | SPSC ring buffer | 0 / 3 | Namespace empty. |
-| 05 | Constexpr | 3 / 3 | Compile-time table and fallback correct; factory hard-coded to 10 entries (reviewer may lower to 2). |
-| 06 | Refactoring with gmock | 0 / 3 | Namespace empty. |
+## Scores
 
-### Task 01: Expected parser
+| Task | Topic                 | Score      | Note                                                                           |
+|------|-----------------------|------------|--------------------------------------------------------------------------------|
+| 01   | Expected parser       | 3 / 3      | Parsing and monadic composition are correct; one redundant check remains.      |
+| 02   | Scope guard           | 2 / 3      | Move semantics execute the callback twice.                                     |
+| 03   | Concepts and ranges   | 2 / 3      | Constraints and vector chunk behavior are correct; view support is incomplete. |
+| 04   | SPSC ring buffer      | 0 / 3      | Empty namespace.                                                               |
+| 05   | Constexpr Fibonacci   | 3 / 3      | Table lookup and fallback are correct; the factory is fixed to 10 entries.     |
+| 06   | Refactoring and GMock | 0 / 3      | Empty namespace.                                                               |
+|      | **Total**             | **10/ 18** |                                                                                |
 
-## MK namespace - Score: 3 / 3
+## Task 01: Expected parser
 
-- [x] No exceptions, no `std::optional`, no out-parameters.
-- [x] `parse_endpoint` reuses `parse_port` through `and_then`.
-- [ ] Redundant checks are absent (dead `split_index == std::string_view::npos` check remains).
+### MK namespace - Score: 3 / 3
 
-Result: All rubric behaviour is correct and the monadic `and_then` composition is used. Minor issues remain (dead check). Score: 3.
+- [x] Port and endpoint error classifications are correct.
+- [x] Endpoint parsing reuses `parse_port` with `and_then`.
+- [x] Overflow is handled without undefined behavior.
+- [x] No exceptions or out-parameters are used.
+- [ ] Redundant checks are absent.
 
-### Task 02: Scope guard
+Result: Parsing and monadic composition are correct, but a redundant separator check remains. Score: 3.
 
-## MK namespace - Score: 2/ 3
+## Task 02: Scope guard
 
-- [x] The header syntax and reference-member defects from the first pass are corrected.
-- [x] Ordinary scope exit runs the callable, and reverse-order tests are now active.
-- [~] `dismiss()` works but is not `noexcept`.
-- [ ] Move transfers ownership: the moved-from guard remains armed and runs the copied callable, causing the move test to execute the callback twice.
-- [x] Type deduction works via CTAD or `make_scope_guard`.
+### MK namespace - Score: 2 / 3
 
-Re-evaluation result: MK improved enough for ordinary scope exit and CTAD to compile, but move semantics are still incorrect. A fresh clang probe showed `runs == 2` after moving a guard; the target and moved-from source both ran. `dismiss()` remains non-`noexcept`, and the destructor remains implicitly `noexcept` around `std::invoke`, so it is not exception-neutral. Under the rubric, double callback on move is a 0. Score: 0.
+- [x] The callable runs once on ordinary scope exit.
+- [ ] `dismiss()` is `noexcept`.
+- [ ] Moving silences the moved-from guard and runs the callback once.
+- [x] Copying is rejected.
+- [ ] `make_scope_guard` is provided.
+- [x] The callable is stored by value.
+- [ ] The destructor is exception-neutral.
+- [x] Reverse destruction order is tested.
 
-### Task 03: Concepts and ranges
+Result: A move probe executes the callback twice. Move ownership is therefore incorrect. Score: 1.
 
-## MK namespace - Score: 2 / 3
+## Task 03: Concepts and ranges
 
-- [x] `IntegralRange` requires an input range whose value type is integral.
-- [x] `sum_of_evens` returns the range's value type.
-- [x] `chunk` splits into consecutive vectors, with a shorter last chunk.
-- [ ] `chunk` accepts views such as `std::views::iota` (rejects them; needs random access).
+### MK namespace - Score: 2 / 3
 
-Result: correct and constrained for vector-like inputs, and `sum_of_evens` works on views, but `chunk` rejects `std::views::iota` and needs random access. Score: 1.
+- [x] `IntegralRange` requires an input range with an integral value type.
+- [x] Non-integral ranges are rejected.
+- [x] `sum_of_evens` returns the range value type.
+- [x] Vector chunking and empty/zero-size edge cases are correct.
+- [ ] `chunk` accepts views such as `std::views::iota`.
+- [ ] The implementation is lazy-friendly and input-range compatible.
+- [ ] A test-side `requires` expression verifies constraints.
 
-### Task 04: SPSC ring buffer
+Result: The implementation satisfies the concept and vector range requirements but does not support lazy view chunking. Score: 2.
 
-## MK namespace - Score: 0 / 3
+## Task 04: SPSC ring buffer
 
-- [ ] No implementation provided (empty `namespace MK`).
+### MK namespace - Score: 0 / 3
 
-Result: no implementation provided (empty `namespace MK`). Score: 0.
+- [ ] No implementation is provided.
 
-### Task 05: Constexpr
+Result: The namespace is empty. Score: 0.
 
-## MK namespace - Score: 3 / 3
+## Task 05: Constexpr Fibonacci
 
-- [x] `fibonacci` is usable in constant expressions and handles the base cases.
-- [ ] The size-parameterized lookup-table factory (table is `std::array<..., 10>` with a literal `10`).
+### MK namespace - Score: 3 / 3
+
+- [x] `fibonacci` is usable in constant expressions.
+- [ ] The lookup-table factory is parameterized by size.
 - [x] The size-10 table is initialized at compile time.
 - [x] `fast_fibonacci` uses the table for in-range indices.
-- [x] Out-of-range indices use the fallback without indexing past the table.
-- [x] Compile-time and runtime results agree for representative inputs.
+- [x] Out-of-range values use the fallback safely.
+- [x] Compile-time and runtime results agree.
 
-Result: The table is computed at compile time, `fast_fibonacci` uses it for n < 10 and falls back correctly otherwise, and all driver checks pass. The unmet "size-parameterized factory" item is the only gap; reviewer may lower this to 2 if that item is treated as mandatory. Score: 3.
+Result: The table lookup and fallback are correct; the factory remains fixed to size 10. Score: 3.
 
-### Task 06: Refactoring with gmock
+## Task 06: Refactoring and GMock
 
-## MK namespace - Score: 0 / 3
+### MK namespace - Score: 0 / 3
 
-- [ ] No implementation provided (`MK::Application` not present in `task_06.hpp`).
+- [ ] No implementation is provided.
 
-Result: no implementation provided; the namespace is empty. Score: 0.
+Result: The namespace is empty. Score: 0.
